@@ -1,0 +1,36 @@
+Package: principalType
+Type: Package
+Title: Principal Type Effects and Tipping-Point Sensitivity Analysis
+Version: 0.1.0
+Authors@R:
+    person(given = "Bo", family = "Chen", email = "chenbof@163.com",
+           role = c("aut", "cre"))
+Description: Estimation of whole-population principal type effects for the
+    complier type in randomised trials with a binary intermediate event. The
+    estimators target the marginal counterfactual means directly, so neither
+    the exclusion restriction nor monotonicity is required. Provides a
+    weighting estimator based on principal ignorability, a doubly robust
+    estimator based on the efficient influence function, analytic and
+    bootstrap confidence intervals, and a grid-based tipping-point
+    sensitivity analysis for departures from principal ignorability in which
+    the unidentified complier proportion is itself a sensitivity dimension,
+    with heat-map visualisation.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    stats,
+    utils,
+    ggplot2,
+    dplyr,
+    tibble,
+    magrittr,
+    foreach,
+    parallel,
+    doSNOW
+Suggests:
+    testthat (>= 3.0.0),
+    knitr
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.2
