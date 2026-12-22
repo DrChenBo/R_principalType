@@ -5,3 +5,4 @@
 ^LICENSE\.md$
 ^\.git$
 ^\.Rhistory$
+^cran-comments\.md$
