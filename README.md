@@ -107,6 +107,15 @@ $$\max\{0,\ \Pr(S=1\mid Z=1) + \Pr(S=0\mid Z=0) - 1\} \le \pi_c \le \min\{\Pr(S=
 and values outside it are dropped with a warning, since they would imply a
 negative probability for some principal type.
 
+## Replication code
+
+The original scripts used for the OPT data analysis in the accompanying
+manuscript are archived verbatim in `replication/` (see
+`replication/README.md`). They use their own `source()`-based function
+libraries rather than the installed `principalType` package; cross-checks
+confirm that the two implementations agree numerically when `p_treat = 0.5`
+is used.
+
 ## License
 
 MIT.
