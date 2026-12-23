@@ -109,12 +109,13 @@ negative probability for some principal type.
 
 ## Replication code
 
-The original scripts used for the OPT data analysis in the accompanying
-manuscript are archived verbatim in `replication/` (see
-`replication/README.md`). They use their own `source()`-based function
-libraries rather than the installed `principalType` package; cross-checks
-confirm that the two implementations agree numerically when `p_treat = 0.5`
-is used.
+The original analysis code of the accompanying manuscript is archived verbatim
+in `replication/` (see `replication/README.md`): the data-generating process and
+both estimator implementations, the tipping-point sensitivity analysis, the OPT
+data analysis, simulation illustration, and cross-checks against this package.
+These scripts use their own `source()`-based function libraries rather than the
+installed `principalType` package; cross-checks confirm that the two
+implementations agree numerically when `p_treat = 0.5` is used.
 
 ## License
 

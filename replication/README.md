@@ -1,29 +1,44 @@
-# Replication code for the OPT data analysis
+# Replication code
 
-This directory contains the original analysis scripts used for the OPT
-illustration in the accompanying manuscript, archived verbatim from
-`analysis/opt/` of the project repository. They are **not** written against the
-installed `principalType` package: they load their own function libraries via
-`source("PS_Functions.R")` and `source("PS_Sensitivity_Functions.R")`, and use
-`EstimateEffects` / `EstimateEffects_flex`, `CalculateBootstrapCI`,
-`TippingPointAnalysis`, and `PlotTippingPoint` from those files.
+This directory archives the original analysis code of the accompanying
+manuscript verbatim from the project repository. The scripts are **not**
+written against the installed `principalType` package: they load their own
+function libraries via `source("PS_Functions.R")` and
+`source("PS_Sensitivity_Functions.R")`, and define `GenerateData`,
+`EstimateEffects`, `EstimateEffects_flex`, `CalculateBootstrapCI`,
+`TippingPointAnalysis`, and `PlotTippingPoint` locally.
+
+## Contents
+
+| Path | What it contains |
+| --- | --- |
+| `PS_Functions.R` | Data-generating process (`GenerateData`) matching the paper's simulation model; implementations of the weighting (`WeightingS`) and doubly robust (`DRest`) estimators (plus `MatchImp` and `GLM model` variants), analytic variance, and `CalculateBootstrapCI` |
+| `PS_Sensitivity_Functions.R` | Tipping-point sensitivity analysis and heat-map plotting (`TippingPointAnalysis`, `PlotTippingPoint`), with the complier proportion as an additional sensitivity dimension |
+| `OPT_Analysis.R` | Main OPT data analysis: Yes/No recoding, 368 complete cases, naive / weighting / double-robust estimates with analytic CIs, and tipping-point analysis |
+| `OPT_PS_Analysis_Results.csv`, `OPT_PS_Analysis_Results_CZ.csv` | Archived OPT result tables |
+| `OPT数据分析.r`, `OPT数据分析_CZ.R`, `PS_Functions_CZ.R`, `verify_CZ.R`, `diag_*.R`, `getdeps.R`, `install_pkgs.sh`, `README_新文件说明.txt` | Auxiliary implementations, alternative analysis runs, and diagnostics retained unchanged |
+| `simulation/principal_type_simulation.R` | Didactic illustration of principal types, potential intercurrent events, and potential outcomes (`n = 20`) |
+| `cross-check/` | Scripts comparing the original implementation with the CRAN `principalType` package on identical inputs, grids, and seeds (`run_src.R`, `run_pkg.R`, `compare.R`, `check_two_bugs.R`, `verify_details.R`, `prep_opt_data.R`, `run_all.sh`) |
+
+The driver script that generated the manuscript's 10,000-replicate simulation
+summary (bias, MSE, coverage, and the density/tipping-point figures) is not
+present in the source repository; the simulation data-generating process and
+both estimators needed to reproduce it are in `PS_Functions.R` and
+`PS_Sensitivity_Functions.R`.
 
 ## Relationship to the `principalType` package
 
 - The `principalType` package at the root of this repository is the CRAN-ready
-  implementation of the weighting and double-robust estimators, bootstrap
-  confidence intervals, and tipping-point sensitivity analysis.
-- The scripts here preserve the exact code path used to produce the paper's OPT
-  results. Numerical cross-checks between the two implementations (in
-  `analysis/cross-check/` of the project repository) show agreement to machine
-  precision once the allocation probability is aligned.
-- One important detail: the original scripts use `p_treat = 0.5` (the design
-  allocation probability), whereas `principalType::EstimateEffects()` defaults
-  to `mean(data$TrtA)` (0.486413 in the 368 complete-case OPT analysis). To
-  reproduce the paper's numbers through the package, pass `p_treat = 0.5`
-  explicitly.
+  implementation of the two estimators, bootstrap confidence intervals, and
+  tipping-point sensitivity analysis.
+- Cross-checks archived in `cross-check/` show that the two implementations
+  agree to machine precision once the allocation probability is aligned.
+- The original scripts use `p_treat = 0.5` (the design allocation probability),
+  whereas `principalType::EstimateEffects()` defaults to `mean(data$TrtA)`
+  (0.486413 in the 368 complete-case OPT analysis). To reproduce the paper's
+  numbers through the package, pass `p_treat = 0.5` explicitly.
 
-## Running
+## Running the OPT analysis
 
 From this directory, with R packages `medicaldata`, `tidyverse`, `MatchIt`,
 `optmatch`, `foreach`, and `ggplot2` available:
@@ -32,13 +47,3 @@ From this directory, with R packages `medicaldata`, `tidyverse`, `MatchIt`,
 setwd("replication")
 source("OPT_Analysis.R", encoding = "UTF-8")
 ```
-
-`OPT_Analysis.R` loads the OPT data from `medicaldata`, maps Yes/No items to
-0/1, restricts to the 368 participants with complete baseline covariates, and
-reproduces the naive, weighting, and double-robust estimates together with the
-tipping-point analysis. Archived result tables are included as
-`OPT_PS_Analysis_Results.csv` and `OPT_PS_Analysis_Results_CZ.csv`.
-
-The other scripts (`OPT数据分析.r`, `OPT数据分析_CZ.R`, `PS_Functions_CZ.R`,
-`verify_CZ.R`, and `diag_*.R`) are auxiliary implementations and diagnostic
-checks retained unchanged for transparency.
