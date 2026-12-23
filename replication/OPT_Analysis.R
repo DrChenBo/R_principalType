@@ -47,7 +47,7 @@ cat("原始数据维度:", dim(opt), "\n")
 opt2 <- filter(opt, EDC.necessary. != "   ") %>%
   mutate(Completed.EDC = str_trim(if_else(EDC.necessary. == "No ", "No", Completed.EDC)))
 
-# 二分类因子必须显式映射为0/1，空白视为NA；与 OPT数据分析.r / _CZ.R 及论文一致
+# 二分类因子必须显式映射为0/1，空白视为NA；与 OPT数据分析.r 及论文一致
 yes_no_to01 <- function(x) {
   x <- trimws(as.character(x))
   out <- rep(NA_real_, length(x))

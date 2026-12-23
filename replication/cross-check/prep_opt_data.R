@@ -1,7 +1,7 @@
 # =============================================================================
 # prep_opt_data.R
 # OPT 数据集准备（两种方式共用同一份输入）
-# 来源：OPT数据分析_CZ.R 第 21-132 行原样抽取，仅删除 source() 一行
+# 来源：OPT数据分析.r 第 21-132 行原样抽取，仅删除 source() 一行
 # 产出：opt_ps_data（完整案例）、covariate_names
 # =============================================================================
 library(medicaldata)
@@ -13,7 +13,7 @@ suppressPackageStartupMessages({
 
 data(opt)
 
-# 数据准备段：从 OPT数据分析_CZ.R 第 21-132 行原样抽取，
+# 数据准备段：从 OPT数据分析.r 第 21-132 行原样抽取，
 # 仅删除 source("PS_Functions.R")，保证两种方式输入完全相同。
 
 opt2 <- filter(opt, EDC.necessary. != "   ") %>%
