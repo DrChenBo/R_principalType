@@ -15,8 +15,8 @@ define `GenerateData`, `EstimateEffects`, `EstimateEffects_flex`,
 | `PS_Functions.R` | Data-generating process (`GenerateData`) matching the paper's simulation model; implementations of the weighting (`WeightingS`) and doubly robust (`DRest`) estimators (plus `MatchImp` and `GLM model` variants), analytic variance, and `CalculateBootstrapCI` |
 | `PS_Sensitivity_Functions.R` | Tipping-point sensitivity analysis and heat-map plotting (`TippingPointAnalysis`, `PlotTippingPoint`), with the complier proportion as an additional sensitivity dimension |
 | `OPT_Analysis.R`, `OPT_Sensitivity_Analysis.r` | Main OPT data analysis (Yes/No recoding, 368 complete cases, naive / weighting / double-robust estimates with analytic CIs) and tipping-point sensitivity analysis |
-| `OPT_PS_Analysis_Results.csv`, `OPT_PS_Analysis_Results_CZ.csv` | Archived OPT result tables |
-| `OPT数据分析.r`, `OPT数据分析_CZ.R`, `PS_Functions_CZ.R`, `verify_CZ.R`, `diag_*.R`, `getdeps.R`, `install_pkgs.sh`, `README_新文件说明.txt` | Auxiliary implementations, alternative analysis runs, and diagnostics retained unchanged |
+| `OPT_PS_Analysis_Results.csv` | Archived OPT result tables |
+| `OPT数据分析.r`, `diag_*.R`, `getdeps.R`, `install_pkgs.sh`, `README_新文件说明.txt` | Auxiliary implementations, alternative analysis runs, and diagnostics retained unchanged |
 | `pstrata_server.R`, `pstrata_check_tmp.R` | PStrata Bayesian principal-stratification comparison on the OPT data |
 | `simulation/Simulation_Analysis.R` | Main simulation driver: 10,000 replicates, `n = 100`, true complier effect `1.6`, analytic CIs, parallel `foreach`, bias/MSE/coverage summary, and density plot |
 | `simulation/CI_Summary_AnalyticalCI_n100.csv` | Archived simulation summary table (bias, MSE, CI coverage, power for `WeightingS` and `DRest`) |
